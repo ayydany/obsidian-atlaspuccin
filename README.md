@@ -52,7 +52,7 @@ To release a change, raise `version` in `manifest.json`, add it to `versions.jso
 
 ## Credits
 
-- [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette, under the MIT licence.
+- [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette, under the [MIT licence](licenses/Catppuccin.txt).
 - Mozilla Firefox for the tab shape. No Firefox code is included.
 
 This is a personal project. It is not affiliated with Catppuccin, Obsidian or Mozilla.

@@ -28,6 +28,7 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 - The accent picked in Appearance wins over a palette accent.
 - Do not block interaction with other plugins' elements.
 - Keep personal vault and dashboard styles out of the theme.
+- Keep only our own licence in `LICENSE`, or GitHub and the Obsidian directory cannot recognise it. Credit other work in `licenses/`.
 
 ## Releases
 
