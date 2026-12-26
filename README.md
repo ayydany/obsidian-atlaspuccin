@@ -17,6 +17,24 @@ A Catppuccin theme for Obsidian that stays close to the native app, with pill ta
 
 It also has styles for the Calendar, Dataview, Banners Reloaded, Iconic, Folder notes, QuickAdd and Style Settings plugins. None of them are required.
 
+## Screenshots
+
+**Phone:** a note, coloured folders, Bases cards and the optional black background.
+
+![Four phone screens: a note, the file list, game covers and a note on a black background](screenshots/mobile.jpg)
+
+**Bases cards,** with covers that fade into the card.
+
+![A library of game covers in a Bases cards view](screenshots/bases.jpg)
+
+**Callouts, code and tables.**
+
+![Three coloured callouts, a Python code block and a table](screenshots/elements.png)
+
+**All four flavours:** Latte, Frappé, Macchiato and Mocha.
+
+![The same note in each of the four Catppuccin flavours](screenshots/flavours.png)
+
 ## Install
 
 In Obsidian, open **Settings → Appearance → Themes → Manage** and search for Atlaspuccin.
@@ -36,6 +54,8 @@ Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings
 | Mobile AMOLED background | Off |
 | Neutral sidebar items (turns off folder and bookmark colours) | Off |
 
+![The Atlaspuccin options in Style Settings](screenshots/style-settings.png)
+
 A custom colour in Appearance wins over the palette accent, so reset it there first.
 
 The theme does not include fonts. It uses the ones you choose in Appearance.
@@ -54,6 +74,8 @@ To release a change, raise `version` in `manifest.json`, add it to `versions.jso
 
 - [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette, under the [MIT licence](licenses/Catppuccin.txt).
 - Mozilla Firefox for the tab shape. No Firefox code is included.
+
+The game covers in the screenshots belong to their publishers and are only there as examples.
 
 This is a personal project. It is not affiliated with Catppuccin, Obsidian or Mozilla.
 
