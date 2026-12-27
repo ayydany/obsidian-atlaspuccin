@@ -73,6 +73,8 @@ assert.match(css, /body:not\(\.is-mobile\) \.mod-root \.workspace-tabs:not\(\.mo
     "desktop document tabs are floating pills without the native flared corners; stacked tabs stay native");
 assert.match(css, /--tab-inner-background-hover: transparent;\s*--tab-divider-color: transparent;/,
     "pill tabs have no dividers between them");
+assert.match(css, /& \.workspace-tab-header-container-inner\s*\{\s*gap: var\(--size-2-3\);/,
+    "neighbouring pill tabs keep a visible space between them");
 assert.doesNotMatch(css, /\.workspace-split\.mod-left-split\s*\{[^}]*border-right:/,
     "no full-height sidebar border cuts through the top bar");
 assert.match(css, /id: atlas-sidebar-colors-off[\s\S]*?type: class-toggle[\s\S]*?default: false/);

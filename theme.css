@@ -859,7 +859,7 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
     --tab-divider-color: transparent;
 
     & .workspace-tab-header-container-inner {
-        gap: 2px;
+        gap: var(--size-2-3);
         margin-block: 4px;
         padding-block: 1px;
     }
