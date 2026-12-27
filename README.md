@@ -64,6 +64,12 @@ pnpm test
 
 To release a change, merge it to `main`, then run the Release workflow from the Actions tab and pick patch, minor or major. It takes care of the version numbers.
 
+## Support
+
+If this helped you out, a coffee is always appreciated.
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://raw.githubusercontent.com/ayydany/ayydany/main/assets/buy-me-a-coffee.svg" alt="Buy Me a Coffee" width="140" align="middle"></a> <a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" width="140" align="middle"></a>
+
 ## Credits
 
 The colours come from [Catppuccin](https://github.com/catppuccin/catppuccin), under the [MIT licence](licenses/Catppuccin.txt).
@@ -73,7 +79,3 @@ The game covers in the screenshots belong to their publishers and are only there
 This is a personal project, and it's not affiliated with Catppuccin or Obsidian.
 
 Released under the [MIT licence](LICENSE).
-
-If this helped you out, a coffee is always appreciated.
-
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="140" align="middle"></a> <a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" width="140" align="middle"></a>
