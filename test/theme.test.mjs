@@ -66,7 +66,7 @@ assert.match(css, /\.workspace-split\.mod-right-split::after\s*\{\s*left:\s*0;/)
 assert.match(css, /\.workspace-split\.mod-sidedock > \.workspace-leaf-resize-handle\s*\{[^}]*height:\s*calc\(100% - var\(--header-height\)\);/,
     "native sidebar resize borders stop below the top strip");
 assert.match(css, /\.workspace-split\.mod-sidedock \.workspace-tabs:not\(\.mod-top\) \.workspace-tab-header-container\s*\{\s*border-bottom:\s*0;/,
-    "only lower sidebar tab rows have no divider beneath their icons, matching Minimal");
+    "only lower sidebar tab rows have no divider beneath their icons");
 assert.doesNotMatch(css, /\.workspace-split\.mod-sidedock \.workspace-tab-header-container\s*\{\s*border-bottom:\s*0;/,
     "top sidebar tab rows retain their native divider");
 assert.match(css, /body:not\(\.is-mobile\) \.mod-root \.workspace-tabs:not\(\.mod-stacked\)\s*\{[\s\S]*?& \.workspace-tab-header::before \{ display: none; \}\s*& \.workspace-tab-header::after \{ display: none; \}/,
