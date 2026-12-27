@@ -1,19 +1,19 @@
 # Atlaspuccin
 
-A Catppuccin theme for Obsidian that stays close to the native app, with pill tabs, coloured folders and a black mode for phones.
+A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, and adds pill tabs, coloured folders and a black mode for phones.
 
 ![A recipe note in dark mode, with pill tabs and coloured folders](screenshots/desktop-1-overview.png)
 
 ## What it does
 
-- **All four Catppuccin flavours.** Dark mode uses Mocha, Macchiato or Frappé, and light mode uses Latte.
-- **Your accent colour.** It follows the colour you pick in Obsidian's Appearance settings, or you can choose one of the 14 Catppuccin accents.
-- **Pill tabs** on desktop, similar to Firefox. Stacked tabs keep Obsidian's look.
-- **Coloured folders and bookmarks.** Folders that start with `00`, `10`, `20`, `30`, `40`, `50`, `60`, `70` or `99` each get a colour, and so do your first nine bookmark groups. Other folders are left alone, and you can turn this off.
-- **Rounded tables, callouts, code blocks and Bases cards.** Wide tables scroll sideways on phones and tablets.
-- **Black background on phones and tablets**, for OLED screens. It is off by default.
+- All four Catppuccin flavours: Mocha, Macchiato or Frappé for dark mode, and Latte for light mode.
+- It uses the accent colour you picked in Obsidian's Appearance settings, or you can go with one of the 14 Catppuccin ones.
+- Tabs are rounded pills on desktop, with a bit of space between them. Stacked tabs keep Obsidian's own look.
+- Folders that start with `00`, `10`, `20`, `30`, `40`, `50`, `60`, `70` or `99` each get their own colour, and so do your first nine bookmark groups. Other folders are left alone, and you can turn this off if it's not your thing.
+- Tables, callouts, code blocks and Bases cards are rounded too. Wide tables scroll sideways on phones and tablets.
+- There's a fully black background for phones and tablets with OLED screens. It's off by default.
 
-It also has styles for the Calendar, Dataview, Banners Reloaded, Iconic, Folder notes, QuickAdd and Style Settings plugins. None of them are required.
+I've also styled a few plugins so they fit in: Calendar, Dataview, Banners Reloaded, Iconic, Folder notes, QuickAdd and Style Settings. You don't need any of them to use the theme.
 
 ## Screenshots
 
@@ -29,15 +29,15 @@ It also has styles for the Calendar, Dataview, Banners Reloaded, Iconic, Folder 
 
 ## Install
 
-In Obsidian, open **Settings → Appearance → Themes → Manage** and search for Atlaspuccin.
+In Obsidian, go to **Settings → Appearance → Themes → Manage** and search for Atlaspuccin.
 
-To install it by hand, download `theme.css` and `manifest.json` from the [latest release](https://github.com/ayydany/obsidian-atlaspuccin/releases/latest) into `.obsidian/themes/Atlaspuccin/` in your vault, then pick the theme in **Settings → Appearance**.
+If you'd rather do it by hand, grab `theme.css` and `manifest.json` from the [latest release](https://github.com/ayydany/obsidian-atlaspuccin/releases/latest), put them in `.obsidian/themes/Atlaspuccin/` inside your vault, then pick the theme in **Settings → Appearance**.
 
-It needs Obsidian 1.13 or later. It is tested on Linux, and with Obsidian's phone and tablet emulation.
+You'll need Obsidian 1.13 or later. I test it on Linux, and with Obsidian's phone and tablet emulation.
 
 ## Options
 
-Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin to change these:
+You can change these with the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin:
 
 | Option | Default |
 | --- | --- |
@@ -48,11 +48,13 @@ Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings
 
 ![The Atlaspuccin options in Style Settings, with the 14 accents](screenshots/desktop-5-style-settings.png)
 
-A custom colour in Appearance wins over the palette accent, so reset it there first.
+If you've set a custom colour in Appearance, it wins over the palette accent, so reset it there first.
 
-The theme does not include fonts. It uses the ones you choose in Appearance.
+There are no fonts included, it just uses the ones you have set in Appearance.
 
 ## Development
+
+The whole theme is in `theme.css`, so there's nothing to build. These run the checks:
 
 ```sh
 pnpm install
@@ -64,11 +66,10 @@ To release a change, raise `version` in `manifest.json`, add it to `versions.jso
 
 ## Credits
 
-- [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette, under the [MIT licence](licenses/Catppuccin.txt).
-- Mozilla Firefox for the tab shape. No Firefox code is included.
+The colours come from [Catppuccin](https://github.com/catppuccin/catppuccin), under the [MIT licence](licenses/Catppuccin.txt).
 
 The game covers in the screenshots belong to their publishers and are only there as examples.
 
-This is a personal project. It is not affiliated with Catppuccin, Obsidian or Mozilla.
+This is a personal project, and it's not affiliated with Catppuccin or Obsidian.
 
 Released under the [MIT licence](LICENSE).

@@ -1,6 +1,5 @@
 /* Atlaspuccin: Catppuccin Mocha (default), Macchiato, and Frappé dark flavors
    plus Latte light on Obsidian's native theme.
-   No Minimal dependency, external assets, or dashboard components.
    Accent: Appearance's native color picker is the default; palette accents are optional.
    Optional Style Settings adds a dark flavor, named accents, neutral sidebars, and mobile AMOLED. */
 
@@ -851,15 +850,15 @@ body:is(.theme-dark, .theme-light).is-translucent:not(.is-fullscreen, .is-mobile
     border-bottom: 0;
 }
 
-/* Document tabs float as rounded pills, like Firefox. Native tabs flare into
-   the page below, but the strip's divider cuts those curves off. */
+/* Document tabs are rounded pills. Native tabs flare into the page
+   below, but the strip's divider cuts those curves off. */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
     --tab-background-hover: var(--background-modifier-hover);
     --tab-inner-background-hover: transparent;
     --tab-divider-color: transparent;
 
     & .workspace-tab-header-container-inner {
-        gap: 2px;
+        gap: var(--size-2-3);
         margin-block: 4px;
         padding-block: 1px;
     }

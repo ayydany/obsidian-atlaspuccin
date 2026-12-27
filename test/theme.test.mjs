@@ -66,13 +66,15 @@ assert.match(css, /\.workspace-split\.mod-right-split::after\s*\{\s*left:\s*0;/)
 assert.match(css, /\.workspace-split\.mod-sidedock > \.workspace-leaf-resize-handle\s*\{[^}]*height:\s*calc\(100% - var\(--header-height\)\);/,
     "native sidebar resize borders stop below the top strip");
 assert.match(css, /\.workspace-split\.mod-sidedock \.workspace-tabs:not\(\.mod-top\) \.workspace-tab-header-container\s*\{\s*border-bottom:\s*0;/,
-    "only lower sidebar tab rows have no divider beneath their icons, matching Minimal");
+    "only lower sidebar tab rows have no divider beneath their icons");
 assert.doesNotMatch(css, /\.workspace-split\.mod-sidedock \.workspace-tab-header-container\s*\{\s*border-bottom:\s*0;/,
     "top sidebar tab rows retain their native divider");
 assert.match(css, /body:not\(\.is-mobile\) \.mod-root \.workspace-tabs:not\(\.mod-stacked\)\s*\{[\s\S]*?& \.workspace-tab-header::before \{ display: none; \}\s*& \.workspace-tab-header::after \{ display: none; \}/,
     "desktop document tabs are floating pills without the native flared corners; stacked tabs stay native");
 assert.match(css, /--tab-inner-background-hover: transparent;\s*--tab-divider-color: transparent;/,
     "pill tabs have no dividers between them");
+assert.match(css, /& \.workspace-tab-header-container-inner\s*\{\s*gap: var\(--size-2-3\);/,
+    "neighbouring pill tabs keep a visible space between them");
 assert.doesNotMatch(css, /\.workspace-split\.mod-left-split\s*\{[^}]*border-right:/,
     "no full-height sidebar border cuts through the top bar");
 assert.match(css, /id: atlas-sidebar-colors-off[\s\S]*?type: class-toggle[\s\S]*?default: false/);
