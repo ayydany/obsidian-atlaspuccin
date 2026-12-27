@@ -1,11 +1,22 @@
 name: Release
 
-# Run it from the Actions tab after a new version is on main. It publishes the
-# version in manifest.json. Obsidian needs the tag to match that version
-# exactly, without a "v", and downloads the two attached files.
+# Run it from the Actions tab and pick the version bump. It raises the version
+# in manifest.json and versions.json, pushes that to main and publishes it.
+# Obsidian needs the tag to match the version exactly, without a "v", and
+# downloads the two attached files.
+#
+# main only accepts pull requests, so the push uses a deploy key that the
+# branch rules let through (the RELEASE_DEPLOY_KEY secret).
 
 on:
   workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump ("current" publishes the version already on main)
+        type: choice
+        options: [patch, minor, major, current]
+        default: patch
+        required: true
 
 permissions:
   contents: read
@@ -15,11 +26,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
+  check:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -31,12 +40,47 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
 
+  # Separate from the checks, so installed packages never run next to the key.
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+
+      - name: Raise the version
+        if: inputs.bump != 'current'
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          IFS=. read -r major minor patch < <(jq -r .version manifest.json)
+          case "$BUMP" in
+            major) version="$((major + 1)).0.0" ;;
+            minor) version="$major.$((minor + 1)).0" ;;
+            patch) version="$major.$minor.$((patch + 1))" ;;
+            *) echo "Unknown bump: $BUMP" >&2; exit 1 ;;
+          esac
+
+          min=$(jq -r .minAppVersion manifest.json)
+          jq --arg v "$version" '.version = $v' manifest.json > manifest.tmp
+          mv manifest.tmp manifest.json
+          jq --arg v "$version" --arg min "$min" '.[$v] = $min' versions.json > versions.tmp
+          mv versions.tmp versions.json
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: release $version" manifest.json versions.json
+          git push origin HEAD:main
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -r .version manifest.json)
           gh release create "$version" manifest.json theme.css \
-            --target "$GITHUB_SHA" \
+            --target "$(git rev-parse HEAD)" \
             --title "$version" \
             --generate-notes
