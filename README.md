@@ -1,7 +1,5 @@
 # Atlaspuccin
 
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
-
 A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, and adds pill tabs, coloured folders and a black mode for phones.
 
 ![A recipe note in dark mode, with pill tabs and coloured folders](screenshots/desktop-1-overview.png)
@@ -75,3 +73,7 @@ The game covers in the screenshots belong to their publishers and are only there
 This is a personal project, and it's not affiliated with Catppuccin or Obsidian.
 
 Released under the [MIT licence](LICENSE).
+
+If this helped you out, a coffee is always appreciated 😄
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
