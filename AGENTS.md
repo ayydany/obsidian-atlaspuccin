@@ -36,7 +36,9 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 
 ## Releases
 
-1. Raise `version` in `manifest.json` and add the same version to `versions.json` with its `minAppVersion`.
-2. Merge to `main`, then run the Release workflow from the Actions tab.
+1. Merge the change to `main`. Do not raise the version by hand. If the theme needs a newer Obsidian, raise `minAppVersion` in `manifest.json` in the same change.
+2. Run the Release workflow from the Actions tab and pick patch, minor or major. It updates `manifest.json` and `versions.json` on `main`, then publishes the release.
 
-The tag has no `v`, because Obsidian needs it to equal `version` exactly. Obsidian reads `manifest.json` from `main` and downloads the files from the matching release, so release soon after merging a version change.
+If the version reached `main` but publishing failed, run it again with `current`. The workflow pushes with a deploy key, stored as the `RELEASE_DEPLOY_KEY` secret, because `main` only accepts pull requests.
+
+The tag has no `v`, because Obsidian needs it to equal `version` exactly. Obsidian reads `manifest.json` from `main` and downloads the files from the matching release, so the two must always match.

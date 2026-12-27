@@ -62,7 +62,7 @@ pnpm lint
 pnpm test
 ```
 
-To release a change, raise `version` in `manifest.json`, add it to `versions.json`, merge to `main`, then run the Release workflow from the Actions tab.
+To release a change, merge it to `main`, then run the Release workflow from the Actions tab and pick patch, minor or major. It takes care of the version numbers.
 
 ## Credits
 
