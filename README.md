@@ -2,9 +2,7 @@
 
 A Catppuccin theme for Obsidian that stays close to the native app, with pill tabs, coloured folders and a black mode for phones.
 
-![A recipe note in dark mode, with pill tabs and coloured folders](screenshots/dark.png)
-
-![The same note in light mode](screenshots/light.png)
+![A recipe note in dark mode, with pill tabs and coloured folders](screenshots/desktop-1-overview.png)
 
 ## What it does
 
@@ -19,21 +17,15 @@ It also has styles for the Calendar, Dataview, Banners Reloaded, Iconic, Folder 
 
 ## Screenshots
 
-**Phone:** a note, coloured folders, Bases cards and the optional black background.
+![One note split into Latte, Frappé, Macchiato and Mocha](screenshots/desktop-2-flavours.png)
 
-![Four phone screens: a note, the file list, game covers and a note on a black background](screenshots/mobile.jpg)
+![A library of game covers in a Bases cards view](screenshots/desktop-3-bases.png)
 
-**Bases cards,** with covers that fade into the card.
+![Two coloured callouts, a Python code block and a table](screenshots/desktop-4-callouts.png)
 
-![A library of game covers in a Bases cards view](screenshots/bases.jpg)
-
-**Callouts, code and tables.**
-
-![Three coloured callouts, a Python code block and a table](screenshots/elements.png)
-
-**All four flavours:** Latte, Frappé, Macchiato and Mocha.
-
-![The same note in each of the four Catppuccin flavours](screenshots/flavours.png)
+| Note | Folders | Bases cards | Black background | Light mode |
+| --- | --- | --- | --- | --- |
+| ![A note on a phone](screenshots/mobile-1-note.png) | ![Coloured folders on a phone](screenshots/mobile-2-folders.png) | ![Game covers on a phone](screenshots/mobile-3-bases.png) | ![A note on a black background](screenshots/mobile-4-black.png) | ![A note in light mode](screenshots/mobile-5-light.png) |
 
 ## Install
 
@@ -54,7 +46,7 @@ Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings
 | Mobile AMOLED background | Off |
 | Neutral sidebar items (turns off folder and bookmark colours) | Off |
 
-![The Atlaspuccin options in Style Settings](screenshots/style-settings.png)
+![The Atlaspuccin options in Style Settings, with the 14 accents](screenshots/desktop-5-style-settings.png)
 
 A custom colour in Appearance wins over the palette accent, so reset it there first.
 
