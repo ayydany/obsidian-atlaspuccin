@@ -1,6 +1,6 @@
 # Atlaspuccin
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-cba6f7?logo=buymeacoffee&logoColor=1e1e2e)](https://buymeacoffee.com/ayydany)
+<a href="https://buymeacoffee.com/ayydany"><img src="https://raw.githubusercontent.com/ayydany/ayydany/main/assets/buy-me-a-coffee.svg" height="40" alt="Buy me a coffee"></a>
 
 A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, and adds pill tabs, coloured folders and a black mode for phones.
 
