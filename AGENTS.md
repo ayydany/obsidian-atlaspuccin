@@ -30,6 +30,10 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 - Keep personal vault and dashboard styles out of the theme.
 - Keep only our own licence in `LICENSE`, or GitHub and the Obsidian directory cannot recognise it. Credit other work in `licenses/`.
 
+## Screenshots
+
+`screenshots/desktop-*` (1200 × 800) and `screenshots/mobile-*` (900 × 1600) are used in the README and in the Obsidian directory's gallery, which is updated by hand through **Edit listing**. Take them in a demo vault. Keep `screenshot.png`, which the directory entry was submitted with.
+
 ## Releases
 
 1. Raise `version` in `manifest.json` and add the same version to `versions.json` with its `minAppVersion`.
