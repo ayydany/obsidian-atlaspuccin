@@ -2,6 +2,8 @@
 
 Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no build step. This repository is the source: installed copies come from releases.
 
+Read `docs/design.md` before changing how something looks. It explains the intended design, and what was tried and dropped.
+
 ## Checks
 
 - `pnpm lint`: Obsidian's own theme lint rules. It must report no errors. The remaining warnings are known: `!important` against Obsidian's own `!important` on translucent windows, and `:has()` where no other selector works.
