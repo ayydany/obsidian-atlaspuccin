@@ -25,6 +25,7 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 - Only macOS gets an opaque `.titlebar`. On Windows and Linux it sits above the tabs and would hide them.
 - Desktop tabs are pills without dividers or flared corners. Stacked and mobile tabs stay native.
 - Sidebar edges start below the top bar, and resize handles must keep working.
+- Folders are coloured by position by default, without needing Style Settings. Number mode is opt-in and leaves unnumbered folders alone.
 - The accent picked in Appearance wins over a palette accent.
 - Do not block interaction with other plugins' elements.
 - Keep personal vault and dashboard styles out of the theme.

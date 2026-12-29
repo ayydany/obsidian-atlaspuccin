@@ -9,7 +9,9 @@ A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, a
 - All four Catppuccin flavours: Mocha, Macchiato or Frappé for dark mode, and Latte for light mode.
 - It uses the accent colour you picked in Obsidian's Appearance settings, or you can go with one of the 14 Catppuccin ones.
 - Tabs are rounded pills on desktop, with a bit of space between them. Stacked tabs keep Obsidian's own look.
-- Folders that start with a number get a colour, whether you count `1`, `2`, `3`, `01`, `02`, `03` or `10`, `20`, `30`. The first digit picks the colour, or the second one after a zero, so `10` and `15` match. Your first nine bookmark groups get colours too. Other folders are left alone. You can also colour top-level folders by their position instead, or turn the colours off if they're not your thing.
+- Each top-level folder gets a colour, and so does everything inside it. By default it goes by position, so you don't have to name your folders in any special way.
+- If you number your folders, you can colour them by number instead, so each one keeps its colour when you add or move others. It works with `1`, `2`, `3`, with `01`, `02`, `03`, and with tens like `10 Projects` and `20 Areas`, which is handy for [Johnny.Decimal](https://johnnydecimal.com) or a numbered [PARA](https://fortelabs.com/blog/para/) setup. Folders without a number are left alone.
+- Your first nine bookmark groups get colours too. You can turn all of these off if they're not your thing.
 - Tables, callouts, code blocks and Bases cards are rounded too. Wide tables scroll sideways on phones and tablets.
 - There's a fully black background for phones and tablets with OLED screens. It's off by default.
 
@@ -25,7 +27,7 @@ I've also styled a few plugins so they fit in: Calendar, Dataview, Banners Reloa
 
 | Note | Folders | Bases cards | Black background | Light mode |
 | --- | --- | --- | --- | --- |
-| ![A note on a phone](screenshots/mobile-1-note.png) | ![Coloured folders on a phone](screenshots/mobile-2-folders.png) | ![Game covers on a phone](screenshots/mobile-3-bases.png) | ![A note on a black background](screenshots/mobile-4-black.png) | ![A note in light mode](screenshots/mobile-5-light.png) |
+| ![A note on a phone](screenshots/mobile-1-note.png) | ![Folders coloured by position and by number on two phones](screenshots/mobile-2-folders.png) | ![Game covers on a phone](screenshots/mobile-3-bases.png) | ![A note on a black background](screenshots/mobile-4-black.png) | ![A note in light mode](screenshots/mobile-5-light.png) |
 
 ## Install
 
@@ -43,15 +45,15 @@ You can change these with the [Style Settings](https://github.com/mgmeyers/obsid
 | --- | --- |
 | Dark flavor: Mocha, Macchiato or Frappé | Mocha |
 | Palette accent: one of 14, or the Obsidian Appearance colour | Obsidian Appearance |
-| Mobile AMOLED background | Off |
-| Folder colors: by number or by position | By number |
+| Folder colors: by position or by number | By position |
 | Neutral sidebar items (turns off folder and bookmark colours) | Off |
+| Mobile AMOLED background | Off |
 
 ![The Atlaspuccin options in Style Settings, with the 14 accents](screenshots/desktop-5-style-settings.png)
 
 If you've set a custom colour in Appearance, it wins over the palette accent, so reset it there first.
 
-Colouring by position works without numbering anything, but Obsidian unloads folders that are far off-screen and the theme can only count the loaded ones. In a long list, the colours can change while you scroll.
+When colouring by position, the theme can only count the folders Obsidian has loaded, and it unloads the ones far off-screen. In a long list, the colours can change while you scroll. If that bothers you, number your folders and pick **By number**.
 
 There are no fonts included, it just uses the ones you have set in Appearance.
 
