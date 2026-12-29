@@ -33,7 +33,7 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 
 ## Screenshots
 
-`screenshots/desktop-*` (1200 × 800) and `screenshots/mobile-*` (900 × 1600) are used in the README and in the Obsidian directory's gallery, which is updated by hand through **Edit listing**. Take them in a demo vault. `screenshots/screenshot.png` is the thumbnail in Obsidian's own theme browser, loaded from `main`, so do not move it. The browser shows it at about 260px wide and shrinks anything above 640 × 320, so keep it at 512 × 288 and make it a poster: the theme name in large type above a light and dark window and two phones. Small interface text is unreadable at that size.
+`screenshots/desktop-*` (1200 × 800) and `screenshots/mobile-*` (900 × 1600) are used in the README and in the Obsidian directory's gallery, which is updated by hand through **Edit listing**. Take them in a demo vault with unnumbered folders, in a focused window and without setting a font. Capture in a virtual KWin session (`kwin_wayland --virtual`), because Electron's headless mode picks a different font. Compare the text with the published images at full size. `screenshots/screenshot.png` is the thumbnail in Obsidian's own theme browser, loaded from `main`, so do not move it. The browser shows it at about 260px wide and shrinks anything above 640 × 320, so keep it at 512 × 288 and make it a poster: the theme name in large type above a light and dark window and two phones. Small interface text is unreadable at that size.
 
 ## Releases
 

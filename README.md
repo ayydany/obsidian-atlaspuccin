@@ -27,7 +27,7 @@ I've also styled a few plugins so they fit in: Calendar, Dataview, Banners Reloa
 
 | Note | Folders | Bases cards | Black background | Light mode |
 | --- | --- | --- | --- | --- |
-| ![A note on a phone](screenshots/mobile-1-note.png) | ![Folders coloured by position and by number on two phones](screenshots/mobile-2-folders.png) | ![Game covers on a phone](screenshots/mobile-3-bases.png) | ![A note on a black background](screenshots/mobile-4-black.png) | ![A note in light mode](screenshots/mobile-5-light.png) |
+| ![A note on a phone](screenshots/mobile-1-note.png) | ![Coloured folders on a phone](screenshots/mobile-2-folders.png) | ![Game covers on a phone](screenshots/mobile-3-bases.png) | ![A note on a black background](screenshots/mobile-4-black.png) | ![A note in light mode](screenshots/mobile-5-light.png) |
 
 ## Install
 
