@@ -9,7 +9,7 @@ A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, a
 - All four Catppuccin flavours: Mocha, Macchiato or Frappé for dark mode, and Latte for light mode.
 - It uses the accent colour you picked in Obsidian's Appearance settings, or you can go with one of the 14 Catppuccin ones.
 - Tabs are rounded pills on desktop, with a bit of space between them. Stacked tabs keep Obsidian's own look.
-- Folders that start with `00`, `10`, `20`, `30`, `40`, `50`, `60`, `70` or `99` each get their own colour, and so do your first nine bookmark groups. Other folders are left alone, and you can turn this off if it's not your thing.
+- Folders that start with a number get a colour, whether you count `1`, `2`, `3`, `01`, `02`, `03` or `10`, `20`, `30`. The first digit picks the colour, or the second one after a zero, so `10` and `15` match. Your first nine bookmark groups get colours too. Other folders are left alone, and you can turn this off if it's not your thing.
 - Tables, callouts, code blocks and Bases cards are rounded too. Wide tables scroll sideways on phones and tablets.
 - There's a fully black background for phones and tablets with OLED screens. It's off by default.
 

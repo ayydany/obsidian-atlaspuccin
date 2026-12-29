@@ -50,7 +50,7 @@ settings:
   -
     id: atlas-sidebar-colors-off
     title: Neutral sidebar items
-    description: Disable colors for numbered folder prefixes and ordered bookmark groups.
+    description: Disable colors for numbered folders and ordered bookmark groups.
     type: class-toggle
     default: false
 */
@@ -115,6 +115,7 @@ body {
     --atlas-sidebar-teal: var(--atlas-teal);
     --atlas-sidebar-green: var(--atlas-green);
     --atlas-sidebar-yellow: var(--atlas-yellow);
+    --atlas-sidebar-peach: var(--atlas-peach);
     --atlas-sidebar-muted: var(--atlas-overlay0);
     --atlas-sidebar-text: var(--atlas-text);
     --atlas-sidebar-contrast: var(--atlas-text);
@@ -410,6 +411,7 @@ body.theme-light {
     --atlas-sidebar-teal: color-mix(in srgb, var(--atlas-teal) 60%, var(--atlas-sidebar-shadow));
     --atlas-sidebar-green: color-mix(in srgb, var(--atlas-green) 60%, var(--atlas-sidebar-shadow));
     --atlas-sidebar-yellow: color-mix(in srgb, var(--atlas-yellow) 60%, var(--atlas-sidebar-shadow));
+    --atlas-sidebar-peach: color-mix(in srgb, var(--atlas-peach) 60%, var(--atlas-sidebar-shadow));
     --atlas-sidebar-muted: var(--atlas-subtext0);
     --atlas-sidebar-background-amount: 20%;
     --atlas-sidebar-foreground-amount: 70%;
@@ -875,51 +877,75 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
     & .workspace-tab-header::after { display: none; }
 }
 
-/* Numbered folders retain their category hue through nested rows. Bookmarks
-   use top-level order instead, so no vault-specific folder names are needed. */
+/* A folder's first digit picks its hue, so "1", "10" and "15" share one. The
+   second digit decides after a leading zero, so "01" and "02" differ; those
+   rules must follow "0". Nested rows keep the hue. */
 body:not(.atlas-sidebar-colors-off) .nav-folder-title {
-    &[data-path^="00"],
-    &[data-path^="00"] ~ .nav-folder-children {
+    &[data-path^="0"],
+    &[data-path^="0"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-pink);
     }
 
-    &[data-path^="10"],
-    &[data-path^="10"] ~ .nav-folder-children {
+    &[data-path^="1"],
+    &[data-path^="1"] ~ .nav-folder-children,
+    &[data-path^="01"],
+    &[data-path^="01"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-mauve);
     }
 
-    &[data-path^="20"],
-    &[data-path^="20"] ~ .nav-folder-children {
+    &[data-path^="2"],
+    &[data-path^="2"] ~ .nav-folder-children,
+    &[data-path^="02"],
+    &[data-path^="02"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-blue);
     }
 
-    &[data-path^="30"],
-    &[data-path^="30"] ~ .nav-folder-children {
+    &[data-path^="3"],
+    &[data-path^="3"] ~ .nav-folder-children,
+    &[data-path^="03"],
+    &[data-path^="03"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-lavender);
     }
 
-    &[data-path^="40"],
-    &[data-path^="40"] ~ .nav-folder-children {
+    &[data-path^="4"],
+    &[data-path^="4"] ~ .nav-folder-children,
+    &[data-path^="04"],
+    &[data-path^="04"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-sapphire);
     }
 
-    &[data-path^="50"],
-    &[data-path^="50"] ~ .nav-folder-children {
+    &[data-path^="5"],
+    &[data-path^="5"] ~ .nav-folder-children,
+    &[data-path^="05"],
+    &[data-path^="05"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-teal);
     }
 
-    &[data-path^="60"],
-    &[data-path^="60"] ~ .nav-folder-children {
+    &[data-path^="6"],
+    &[data-path^="6"] ~ .nav-folder-children,
+    &[data-path^="06"],
+    &[data-path^="06"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-green);
     }
 
-    &[data-path^="70"],
-    &[data-path^="70"] ~ .nav-folder-children {
+    &[data-path^="7"],
+    &[data-path^="7"] ~ .nav-folder-children,
+    &[data-path^="07"],
+    &[data-path^="07"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-yellow);
     }
 
-    &[data-path^="99"],
-    &[data-path^="99"] ~ .nav-folder-children {
+    &[data-path^="8"],
+    &[data-path^="8"] ~ .nav-folder-children,
+    &[data-path^="08"],
+    &[data-path^="08"] ~ .nav-folder-children {
+        --atlas-sidebar-accent: var(--atlas-sidebar-peach);
+    }
+
+    &[data-path^="9"],
+    &[data-path^="9"] ~ .nav-folder-children,
+    &[data-path^="09"],
+    &[data-path^="09"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-muted);
     }
 }
@@ -927,9 +953,10 @@ body:not(.atlas-sidebar-colors-off) .nav-folder-title {
 /* Every folder below a numbered folder repeats its prefix in data-path, so the
    title rule covers nested folders and the sibling rule covers files. */
 body:not(.atlas-sidebar-colors-off) .nav-folder-title:is(
-    [data-path^="00"], [data-path^="10"], [data-path^="20"],
-    [data-path^="30"], [data-path^="40"], [data-path^="50"],
-    [data-path^="60"], [data-path^="70"], [data-path^="99"]
+    [data-path^="0"], [data-path^="1"], [data-path^="2"],
+    [data-path^="3"], [data-path^="4"], [data-path^="5"],
+    [data-path^="6"], [data-path^="7"], [data-path^="8"],
+    [data-path^="9"]
 ) {
     --nav-collapse-icon-color: color-mix(in srgb, var(--atlas-sidebar-accent) 60%, transparent);
 

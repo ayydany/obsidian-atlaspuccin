@@ -80,9 +80,24 @@ assert.doesNotMatch(css, /\.workspace-split\.mod-left-split\s*\{[^}]*border-righ
 assert.match(css, /id: atlas-sidebar-colors-off[\s\S]*?type: class-toggle[\s\S]*?default: false/);
 assert.doesNotMatch(css, /--ctp-|--accent-color:/,
     "sidebar colors use namespaced theme tokens instead of old snippet globals");
-for (const prefix of ["00", "10", "20", "30", "40", "50", "60", "70", "99"]) {
-    assert.ok(css.includes(`[data-path^="${prefix}"]`), `${prefix} folder colors migrated`);
+const folderHues = ["pink", "mauve", "blue", "lavender", "sapphire",
+    "teal", "green", "yellow", "peach", "muted"];
+const folderRules = [...css.matchAll(/(&\[data-path\^="\d+"\][^{]*)\{\s*--atlas-sidebar-accent:\s*var\(--atlas-sidebar-(\w+)\)/g)]
+    .map(([, selector, hue]) => ({ hue, prefixes: [...selector.matchAll(/\^="(\d+)"/g)].map((match) => match[1]) }));
+// These rules have equal specificity, so the last match wins.
+const folderHue = (path) => folderRules.findLast(({ prefixes }) => prefixes.some((prefix) => path.startsWith(prefix)))?.hue;
+const styledFolders = css.match(/\.nav-folder-title:is\(\s*(\[data-path[^)]*)\)/)[1];
+folderHues.forEach((hue, digit) => {
+    const names = digit === 0 ? ["0 A", "00 A"] : [`${digit} A`, `0${digit} A`, `${digit}0 A`, `${digit}5 A`];
+    for (const name of [...names, `${names[0]}/70 Nested`]) {
+        assert.equal(folderHue(name), hue, `folder "${name}" is ${hue}`);
+    }
+    assert.ok(styledFolders.includes(`[data-path^="${digit}"]`), `folders starting with ${digit} get the row styles`);
+});
+for (const hue of folderHues.filter((name) => name !== "muted")) {
+    assert.match(css, new RegExp(`--atlas-sidebar-${hue}: color-mix\\(`), `${hue} folders are darkened in light mode`);
 }
+assert.equal(folderHue("Unnumbered/10 A"), undefined, "unnumbered folders keep the native colour");
 assert.match(css, /body:not\(\.atlas-sidebar-colors-off\) \.workspace-leaf-content\[data-type="bookmarks"\]/);
 assert.match(css, /body\.theme-dark:not\(\[style\*="--accent-h"\]\)/,
     "pastel palette text does not override native custom-accent contrast");
