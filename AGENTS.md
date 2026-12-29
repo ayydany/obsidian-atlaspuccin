@@ -25,6 +25,7 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 - Only macOS gets an opaque `.titlebar`. On Windows and Linux it sits above the tabs and would hide them.
 - Desktop tabs are pills without dividers or flared corners. Stacked and mobile tabs stay native.
 - Sidebar edges start below the top bar, and resize handles must keep working.
+- Folders are coloured by position by default, without needing Style Settings. Number mode is opt-in and leaves unnumbered folders alone.
 - The accent picked in Appearance wins over a palette accent.
 - Do not block interaction with other plugins' elements.
 - Keep personal vault and dashboard styles out of the theme.
@@ -32,7 +33,7 @@ Catppuccin theme for Obsidian. `theme.css` is the whole theme, and there is no b
 
 ## Screenshots
 
-`screenshots/desktop-*` (1200 × 800) and `screenshots/mobile-*` (900 × 1600) are used in the README and in the Obsidian directory's gallery, which is updated by hand through **Edit listing**. Take them in a demo vault. `screenshots/screenshot.png` is the thumbnail in Obsidian's own theme browser, loaded from `main`, so do not move it. The browser shows it at about 260px wide and shrinks anything above 640 × 320, so keep it at 512 × 288 and make it a poster: the theme name in large type above a light and dark window and two phones. Small interface text is unreadable at that size.
+`screenshots/desktop-*` (1200 × 800) and `screenshots/mobile-*` (900 × 1600) are used in the README and in the Obsidian directory's gallery, which is updated by hand through **Edit listing**. Take them in a demo vault with unnumbered folders, in a focused window and without setting a font. Capture in a virtual KWin session (`kwin_wayland --virtual`), because Electron's headless mode picks a different font. Compare the text with the published images at full size. `screenshots/screenshot.png` is the thumbnail in Obsidian's own theme browser, loaded from `main`, so do not move it. The browser shows it at about 260px wide and shrinks anything above 640 × 320, so keep it at 512 × 288 and make it a poster: the theme name in large type above a light and dark window and two phones. Small interface text is unreadable at that size.
 
 ## Releases
 
