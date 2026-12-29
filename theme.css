@@ -1,7 +1,8 @@
 /* Atlaspuccin: Catppuccin Mocha (default), Macchiato, and Frappé dark flavors
    plus Latte light on Obsidian's native theme.
    Accent: Appearance's native color picker is the default; palette accents are optional.
-   Optional Style Settings adds a dark flavor, named accents, neutral sidebars, and mobile AMOLED. */
+   Optional Style Settings adds a dark flavor, named accents, folder coloring,
+   neutral sidebars, and mobile AMOLED. */
 
 /* @settings
 name: Atlaspuccin
@@ -48,9 +49,19 @@ settings:
     type: class-toggle
     default: false
   -
+    id: atlas-folder-colors
+    title: Folder colors
+    description: Color folders by the number their name starts with, or color all top-level folders by position. Obsidian unloads off-screen folders, so position colors can change while scrolling long lists.
+    type: class-select
+    allowEmpty: false
+    default: atlas-folder-colors-number
+    options:
+      - { label: By number, value: atlas-folder-colors-number }
+      - { label: By position, value: atlas-folder-colors-position }
+  -
     id: atlas-sidebar-colors-off
     title: Neutral sidebar items
-    description: Disable colors for numbered folders and ordered bookmark groups.
+    description: Disable colors for folders and bookmark groups.
     type: class-toggle
     default: false
 */
@@ -106,7 +117,7 @@ body {
     /* Mixed into callout links so they read as text; light mode darkens more. */
     --atlas-callout-link-shade: var(--text-normal) 10%;
 
-    /* Numbered folders and bookmark groups. */
+    /* Folders and bookmark groups. */
     --atlas-sidebar-pink: var(--atlas-pink);
     --atlas-sidebar-mauve: var(--atlas-mauve);
     --atlas-sidebar-blue: var(--atlas-blue);
@@ -880,7 +891,7 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
 /* A folder's first digit picks its hue, so "1", "10" and "15" share one. The
    second digit decides after a leading zero, so "01" and "02" differ; those
    rules must follow "0". Nested rows keep the hue. */
-body:not(.atlas-sidebar-colors-off) .nav-folder-title {
+body:not(.atlas-sidebar-colors-off, .atlas-folder-colors-position) .nav-folder-title {
     &[data-path^="0"],
     &[data-path^="0"] ~ .nav-folder-children {
         --atlas-sidebar-accent: var(--atlas-sidebar-pink);
@@ -950,13 +961,29 @@ body:not(.atlas-sidebar-colors-off) .nav-folder-title {
     }
 }
 
+/* Position mode repeats the hues every ten top-level folders. Obsidian unloads
+   off-screen rows, so CSS counts only the loaded ones and hues can shift. */
+body.atlas-folder-colors-position:not(.atlas-sidebar-colors-off) .nav-files-container > div {
+    & > .nav-folder:nth-child(10n+1 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-pink); }
+    & > .nav-folder:nth-child(10n+2 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-mauve); }
+    & > .nav-folder:nth-child(10n+3 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-blue); }
+    & > .nav-folder:nth-child(10n+4 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-lavender); }
+    & > .nav-folder:nth-child(10n+5 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-sapphire); }
+    & > .nav-folder:nth-child(10n+6 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-teal); }
+    & > .nav-folder:nth-child(10n+7 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-green); }
+    & > .nav-folder:nth-child(10n+8 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-yellow); }
+    & > .nav-folder:nth-child(10n+9 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-peach); }
+    & > .nav-folder:nth-child(10n+10 of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-muted); }
+}
+
 /* Every folder below a numbered folder repeats its prefix in data-path, so the
-   title rule covers nested folders and the sibling rule covers files. */
+   title rule covers nested folders and the sibling rule covers files. Position
+   mode matches every folder; :where() keeps both modes at equal specificity. */
 body:not(.atlas-sidebar-colors-off) .nav-folder-title:is(
     [data-path^="0"], [data-path^="1"], [data-path^="2"],
     [data-path^="3"], [data-path^="4"], [data-path^="5"],
     [data-path^="6"], [data-path^="7"], [data-path^="8"],
-    [data-path^="9"]
+    [data-path^="9"], :where(.atlas-folder-colors-position .nav-files-container) *
 ) {
     --nav-collapse-icon-color: color-mix(in srgb, var(--atlas-sidebar-accent) 60%, transparent);
 

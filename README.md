@@ -9,7 +9,7 @@ A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, a
 - All four Catppuccin flavours: Mocha, Macchiato or Frappé for dark mode, and Latte for light mode.
 - It uses the accent colour you picked in Obsidian's Appearance settings, or you can go with one of the 14 Catppuccin ones.
 - Tabs are rounded pills on desktop, with a bit of space between them. Stacked tabs keep Obsidian's own look.
-- Folders that start with a number get a colour, whether you count `1`, `2`, `3`, `01`, `02`, `03` or `10`, `20`, `30`. The first digit picks the colour, or the second one after a zero, so `10` and `15` match. Your first nine bookmark groups get colours too. Other folders are left alone, and you can turn this off if it's not your thing.
+- Folders that start with a number get a colour, whether you count `1`, `2`, `3`, `01`, `02`, `03` or `10`, `20`, `30`. The first digit picks the colour, or the second one after a zero, so `10` and `15` match. Your first nine bookmark groups get colours too. Other folders are left alone. You can also colour top-level folders by their position instead, or turn the colours off if they're not your thing.
 - Tables, callouts, code blocks and Bases cards are rounded too. Wide tables scroll sideways on phones and tablets.
 - There's a fully black background for phones and tablets with OLED screens. It's off by default.
 
@@ -44,11 +44,14 @@ You can change these with the [Style Settings](https://github.com/mgmeyers/obsid
 | Dark flavor: Mocha, Macchiato or Frappé | Mocha |
 | Palette accent: one of 14, or the Obsidian Appearance colour | Obsidian Appearance |
 | Mobile AMOLED background | Off |
+| Folder colors: by number or by position | By number |
 | Neutral sidebar items (turns off folder and bookmark colours) | Off |
 
 ![The Atlaspuccin options in Style Settings, with the 14 accents](screenshots/desktop-5-style-settings.png)
 
 If you've set a custom colour in Appearance, it wins over the palette accent, so reset it there first.
+
+Colouring by position works without numbering anything, but Obsidian unloads folders that are far off-screen and the theme can only count the loaded ones. In a long list, the colours can change while you scroll.
 
 There are no fonts included, it just uses the ones you have set in Appearance.
 

@@ -98,6 +98,17 @@ for (const hue of folderHues.filter((name) => name !== "muted")) {
     assert.match(css, new RegExp(`--atlas-sidebar-${hue}: color-mix\\(`), `${hue} folders are darkened in light mode`);
 }
 assert.equal(folderHue("Unnumbered/10 A"), undefined, "unnumbered folders keep the native colour");
+assert.match(css, /id: atlas-folder-colors\n[\s\S]*?type: class-select[\s\S]*?default: atlas-folder-colors-number\n/,
+    "folders are coloured by number unless position is picked");
+assert.match(css, /body:not\(\.atlas-sidebar-colors-off, \.atlas-folder-colors-position\) \.nav-folder-title \{/,
+    "number hues do not apply in position mode");
+assert.match(css, /body\.atlas-folder-colors-position:not\(\.atlas-sidebar-colors-off\) \.nav-files-container > div \{/,
+    "position hues are opt-in and respect neutral sidebar items");
+folderHues.forEach((hue, index) => {
+    assert.ok(css.includes(`.nav-folder:nth-child(10n+${index + 1} of .nav-folder) { --atlas-sidebar-accent: var(--atlas-sidebar-${hue}); }`),
+        `top-level folder ${index + 1} is ${hue} in position mode`);
+});
+assert.match(styledFolders, /:where\(\.atlas-folder-colors-position \.nav-files-container/, "position mode shares the row styles");
 assert.match(css, /body:not\(\.atlas-sidebar-colors-off\) \.workspace-leaf-content\[data-type="bookmarks"\]/);
 assert.match(css, /body\.theme-dark:not\(\[style\*="--accent-h"\]\)/,
     "pastel palette text does not override native custom-accent contrast");
