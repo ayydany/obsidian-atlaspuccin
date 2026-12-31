@@ -166,6 +166,7 @@ body.theme-dark {
     --atlas-blue: #89b4fa;
     --atlas-lavender: #b4befe;
     --workspace-background-translucent: rgb(30 30 46 / 70%);
+    --bases-map-blend-mode: screen;
     --color-red-rgb: 243, 139, 168;
     --color-orange-rgb: 250, 179, 135;
     --color-yellow-rgb: 249, 226, 175;
@@ -204,6 +205,7 @@ body.theme-light {
     --atlas-blue: #1e66f5;
     --atlas-lavender: #7287fd;
     --workspace-background-translucent: rgb(239 241 245 / 80%);
+    --bases-map-blend-mode: multiply;
     --color-red-rgb: 210, 15, 57;
     --color-orange-rgb: 254, 100, 11;
     --color-yellow-rgb: 223, 142, 29;
@@ -340,6 +342,7 @@ body:is(.theme-dark, .theme-light) {
     --interactive-accent-hover: var(--color-accent-1);
     --text-on-accent: #fff;
     --text-on-accent-inverted: var(--atlas-ink);
+    --bases-map-marker-icon-color: var(--text-on-accent);
     --text-accent: var(--color-accent);
     --text-accent-hover: var(--color-accent-1);
     --link-color: var(--text-accent);
@@ -1196,6 +1199,25 @@ button {
 
 .bases-cards-cover {
     mask-image: linear-gradient(to bottom, #000 50%, transparent);
+}
+
+/* Maps draws its tiles and markers on one canvas, so CSS can only blend that
+   canvas with the color behind it. Screen turns the near-black dark tiles into
+   the flavor's own darks, and multiply turns white areas into Latte Base. The
+   modes are set as --bases-map-blend-mode next to each palette. */
+.theme-dark .bases-map {
+    background-color: var(--atlas-mantle);
+}
+
+/* Popups are cards. Raising the variable keeps the corner that the plugin
+   squares off next to the marker. */
+.bases-map .maplibregl-popup {
+    --radius-m: var(--radius-l);
+}
+
+/* On AMOLED the page is black, and so are the tiles under the popup. */
+body.theme-dark.atlas-mobile-amoled.is-mobile .bases-map .maplibregl-popup-content {
+    background-color: var(--atlas-amoled-control);
 }
 
 /* Phone file explorer: compact rows that still keep a comfortable tap target.
