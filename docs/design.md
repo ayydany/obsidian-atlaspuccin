@@ -56,6 +56,7 @@ How Atlaspuccin is meant to look, and why. The rules for changing it are in [`AG
 - **Calendar:** compact, with neutral selected and hovered days, muted dots and today in the accent colour. On phones it sits at the bottom of its pane, and short panes scroll instead of squashing it. In the main pane it is centred at the reading width.
 - **Banners Reloaded:** the theme handles header and overflow spacing, and leaves banners draggable.
 - **Bases:** card covers fade out towards the bottom on every device, in dark and light mode.
+- **Maps:** the map is blended with the page, so the default dark tiles take the flavour's tint and white areas in light tiles become Latte Base. Tiles and markers share one canvas, so CSS can't recolour roads, water or labels one by one. Marker icons use the text colour for the accent, and popups have card corners. In black mode the tiles keep their own colours and popups are raised.
 - **Dataview:** wide tables scroll sideways on phones and tablets.
 - **QuickAdd:** popup buttons on phones and tablets use Obsidian's own radius instead of the plugin's 6px.
 - **Style Settings:** its tab keeps flat rows, because Obsidian's rounded setting groups bend its heading borders.

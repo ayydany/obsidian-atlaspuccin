@@ -19,6 +19,12 @@ assert.match(css, /body\.is-mobile \[class~="quickAddModal"\] \.qa-prompt-action
 assert.match(css, /(?:^|\n)\.bases-cards-cover\s*\{\s*mask-image:\s*linear-gradient\(to bottom, #000 50%, transparent\);\s*\}/,
     "Bases card covers fade on every platform instead of being gated to desktop");
 assert.doesNotMatch(css, /body:not\(\.is-mobile\):not\(\.is-phone\):not\(\.is-tablet\) \.bases-cards-cover/);
+assert.match(css, /body:is\(\.theme-dark, \.theme-light\)\s*\{[^}]*--bases-map-marker-icon-color:\s*var\(--text-on-accent\);/,
+    "map marker icons stay readable on pastel accents, and the selector outranks the plugin's own body rule");
+assert.match(css, /body\.theme-dark\s*\{[^}]*--bases-map-blend-mode:\s*screen;/,
+    "dark map tiles take the flavor's tint");
+assert.match(css, /body\.theme-light\s*\{[^}]*--bases-map-blend-mode:\s*multiply;/,
+    "light map tiles take Latte's tint");
 assert.match(css, /--blockquote-color:\s*var\(--text-muted\);/);
 assert.match(css, /--blockquote-border-thickness:\s*1px;/);
 assert.match(css, /--blockquote-border-color:\s*var\(--background-modifier-border-hover\);/,

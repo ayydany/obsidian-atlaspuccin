@@ -15,7 +15,7 @@ A Catppuccin theme for Obsidian. It stays close to how Obsidian already looks, a
 - Tables, callouts, code blocks and Bases cards are rounded too. Wide tables scroll sideways on phones and tablets.
 - There's a fully black background for phones and tablets with OLED screens. It's off by default.
 
-I've also styled a few plugins so they fit in: Calendar, Dataview, Banners Reloaded, Iconic, Folder notes, QuickAdd and Style Settings. You don't need any of them to use the theme.
+I've also styled a few plugins so they fit in: Calendar, Dataview, Maps, Banners Reloaded, Iconic, Folder notes, QuickAdd and Style Settings. You don't need any of them to use the theme.
 
 ## Screenshots
 
