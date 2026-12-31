@@ -23,6 +23,8 @@ assert.match(css, /body:is\(\.theme-dark, \.theme-light\)\s*\{[^}]*--bases-map-m
     "map marker icons stay readable on pastel accents, and the selector outranks the plugin's own body rule");
 assert.match(css, /body\.theme-dark\s*\{[^}]*--bases-map-blend-mode:\s*screen;/,
     "dark map tiles take the flavor's tint");
+assert.match(css, /\.theme-dark \.bases-map canvas\s*\{\s*filter:\s*contrast\(1\.19\);\s*\}\s*\.theme-light \.bases-map canvas\s*\{\s*filter:\s*brightness\(1\.07\);/,
+    "land is pushed to black or white first, so it blends to exactly Base instead of gray");
 assert.match(css, /body\.theme-light\s*\{[^}]*--bases-map-blend-mode:\s*multiply;/,
     "light map tiles take Latte's tint");
 assert.match(css, /--blockquote-color:\s*var\(--text-muted\);/);
